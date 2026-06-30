@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080808" />
+  <title>Alcantara Folija , Premium samoljepljiva folija za enterijer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #080808;
+      --dark:    #111111;
+      --surface: #191919;
+      --border:  #2a2a2a;
+      --silver:  #8a8a8a;
+      --light:   #d0d0d0;
+      --white:   #f0f0f0;
+      --accent:  #c8c8c8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--black);
+      color: var(--light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    img  { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a    { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 5%;
+      padding-top: max(1rem, env(safe-area-inset-top));
+      background: linear-gradient(to bottom, rgba(8,8,8,.96) 0%, transparent 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      gap: 1rem;
+    }
+    .nav-brand {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--white);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: .68rem;
+      font-weight: 400;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--silver);
+      transition: color .2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a:active { color: var(--white); }
+    .nav-logo {
+      height: 36px;
+      width: auto;
+      max-width: 110px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--white);
+      transition: all .3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(8,8,8,.98);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1.2rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .mobile-close {
+      position: absolute;
+      top: 1.25rem; right: 5%;
+      font-size: 1.5rem;
+      color: var(--silver);
+      cursor: pointer;
+      padding: .5rem;
+      line-height: 1;
+    }
+
+    /* ── HERO VIDEO ── */
+    .hero {
+      position: relative;
+      height: 100svh; min-height: 580px;
+      overflow: hidden;
+    }
+    #hero-video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8,8,8,.3)  0%,
+        rgba(8,8,8,.05) 35%,
+        rgba(8,8,8,.6)  75%,
+        rgba(8,8,8,1)   100%
+      );
+    }
+    .hero-content {
+      position: absolute;
+      bottom: 9%;
+      left: 5%; right: 5%;
+      max-width: 620px;
+    }
+    .hero-eyebrow {
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--silver);
+      margin-bottom: .9rem;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 7vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1.1rem;
+    }
+    .hero-title span { color: var(--silver); }
+    .hero-sub {
+      font-size: clamp(.88rem, 2.2vw, 1rem);
+      font-weight: 300;
+      color: var(--light);
+      max-width: 420px;
+      margin-bottom: 2.25rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: .9rem 2rem;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      border: 1px solid var(--white);
+      color: var(--white);
+      transition: background .25s, color .25s;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn:hover, .btn:active { background: var(--white); color: var(--black); }
+    .btn-ghost {
+      border-color: var(--border);
+      color: var(--silver);
+    }
+    .btn-ghost:hover, .btn-ghost:active { border-color: var(--silver); color: var(--white); background: transparent; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 5%; }
+    .section-label {
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--silver);
+      margin-bottom: .7rem;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: .9rem;
+    }
+    .section-sub {
+      font-size: clamp(.85rem, 2vw, .95rem);
+      color: var(--silver);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 5%;
+    }
+
+    /* ── PRODUCT GRID ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+    .product-grid .item {
+      background: var(--black);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      position: relative;
+    }
+    .item-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.5rem 1.25rem;
+      background: linear-gradient(to top, rgba(8,8,8,.9) 0%, transparent 100%);
+      transform: translateY(100%);
+      transition: transform .35s ease;
+    }
+    .item:hover .item-caption,
+    .item:active .item-caption { transform: translateY(0); }
+    .item-caption p { font-size: .8rem; color: var(--light); line-height: 1.5; }
+    .item img { transition: transform .6s ease; }
+    .item:hover img { transform: scale(1.05); }
+
+    /* ── TEXTURE FEATURE ── */
+    .texture-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .texture-img { aspect-ratio: 1/1; overflow: hidden; }
+    .texture-img img { transition: transform .8s ease; }
+    .texture-img:hover img { transform: scale(1.04); }
+    .texture-text .tag {
+      display: inline-block;
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      color: var(--silver);
+      padding: .3rem .7rem;
+      margin-bottom: 1.25rem;
+    }
+    .feature-list { list-style: none; margin-top: 1.25rem; }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: .7rem;
+      padding: .8rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: clamp(.82rem, 1.8vw, .9rem);
+      color: var(--light);
+    }
+    .feature-list li::before { content: '—'; color: var(--silver); flex-shrink: 0; }
+
+    /* ── USE CASES ── */
+    .use-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+    .use-item {
+      background: var(--black);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      position: relative;
+      cursor: pointer;
+    }
+    .use-item img { transition: transform .6s ease; }
+    .use-item:hover img,
+    .use-item:active img { transform: scale(1.07); }
+    .use-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.25rem 1rem .8rem;
+      background: linear-gradient(to top, rgba(8,8,8,.92) 0%, transparent 100%);
+    }
+    .use-label p {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ── BEFORE/AFTER ── */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+    .ba-item {
+      background: var(--black);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      position: relative;
+    }
+    .ba-item img { transition: transform .6s ease; }
+    .ba-item:hover img { transform: scale(1.04); }
+    .ba-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      background: rgba(8,8,8,.75);
+      border: 1px solid var(--border);
+      color: var(--silver);
+      padding: .28rem .65rem;
+    }
+    .ba-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.5rem 1.25rem 1rem;
+      background: linear-gradient(to top, rgba(8,8,8,.95) 0%, transparent 100%);
+    }
+    .ba-label strong {
+      display: block;
+      font-size: clamp(.85rem, 2vw, .9rem);
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: .35rem;
+    }
+    .ba-label p { font-size: .8rem; color: var(--silver); }
+
+    /* ── FEATURE STRIP ── */
+    .strip {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 5%;
+    }
+    .strip-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      text-align: center;
+    }
+    .strip-item strong {
+      display: block;
+      font-size: clamp(1.3rem, 4vw, 1.6rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: .3rem;
+    }
+    .strip-item span { font-size: .75rem; color: var(--silver); letter-spacing: .04em; }
+
+    /* ── GALLERY ROW ── */
+    .gallery-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+    .gallery-item {
+      background: var(--black);
+      overflow: hidden;
+      aspect-ratio: 1/1;
+    }
+    .gallery-item img { transition: transform .55s ease; }
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      text-align: center;
+      padding: 6rem 5%;
+      padding-bottom: max(6rem, calc(6rem + env(safe-area-inset-bottom)));
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-bg { position: absolute; inset: 0; opacity: .18; }
+    .cta-bg img { object-position: center 30%; }
+    .cta-overlay {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 0%, var(--black) 70%);
+    }
+    .cta-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+    .cta-content .section-title { margin-bottom: .75rem; }
+    .cta-content .section-sub { margin: 0 auto 2.25rem; text-align: center; }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 0;
+    }
+    .footer-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer-bg img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: blur(2px) brightness(0.43);
+      transform: scale(1.03);
+    }
+    .footer-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8,8,8,.55) 0%,
+        rgba(8,8,8,.45) 50%,
+        rgba(8,8,8,.75) 100%
+      );
+      z-index: 1;
+    }
+    .footer-inner {
+      position: relative; z-index: 2;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 3rem;
+      padding: 3.5rem 5% 2.5rem;
+    }
+    .footer-col-label {
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--silver);
+      margin-bottom: 1.25rem;
+    }
+    .footer-logo-img {
+      height: 32px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      opacity: .85;
+      margin-bottom: 1rem;
+    }
+    .footer-tagline {
+      font-size: .82rem;
+      color: var(--silver);
+      line-height: 1.7;
+      max-width: 240px;
+    }
+    .footer-info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+    .footer-info-list li {
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+      font-size: .82rem;
+      color: var(--light);
+      line-height: 1.5;
+    }
+    .footer-info-list li span.fi-icon {
+      color: var(--silver);
+      flex-shrink: 0;
+      width: 14px;
+      font-style: normal;
+    }
+    .footer-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+    }
+    .footer-links-list a {
+      font-size: .82rem;
+      color: var(--silver);
+      transition: color .2s;
+      display: inline-block;
+      letter-spacing: .03em;
+    }
+    .footer-links-list a:hover,
+    .footer-links-list a:active { color: var(--white); }
+    .footer-bottom {
+      position: relative; z-index: 2;
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 5%;
+      padding-bottom: max(1.25rem, calc(1rem + env(safe-area-inset-bottom)));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+    .footer-bottom p { font-size: .7rem; color: #444; }
+
+    @media (max-width: 700px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2.5rem 4% 2rem; }
+      .footer-col-brand { grid-column: span 2; }
+    }
+    @media (max-width: 420px) {
+      .footer-inner { grid-template-columns: 1fr; gap: 1.75rem; }
+      .footer-col-brand { grid-column: span 1; }
+    }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE — TABLET (max 900px)
+    ═══════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      .product-grid .item:first-child { grid-column: span 2; }
+      .texture-feature { grid-template-columns: 1fr; gap: 2.5rem; }
+      .use-grid { grid-template-columns: repeat(3, 1fr); }
+      .ba-grid { grid-template-columns: 1fr; }
+      .ba-item { aspect-ratio: 16/9; }
+      .strip-inner { grid-template-columns: repeat(2, 1fr); }
+      .gallery-row { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 1rem; }
+    }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE — MOBILE (max 600px)
+    ═══════════════════════════════════════ */
+    @media (max-width: 600px) {
+      section { padding: 3.5rem 4%; }
+
+      /* Nav */
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      nav { padding: .85rem 4%; padding-top: max(.85rem, env(safe-area-inset-top)); }
+      .nav-logo { height: 30px; max-width: 90px; }
+
+      /* Hero */
+      .hero { min-height: 100svh; }
+      .hero-content { bottom: 7%; left: 4%; right: 4%; }
+      .hero-sub { max-width: 100%; }
+      .btn { font-size: .68rem; padding: .85rem 1.6rem; }
+
+      /* Product */
+      .product-grid { grid-template-columns: 1fr; }
+      .product-grid .item:first-child { grid-column: span 1; }
+      .product-grid .item { aspect-ratio: 3/2; }
+
+      /* Texture */
+      .texture-img { aspect-ratio: 4/3; }
+
+      /* Use cases */
+      .use-grid { grid-template-columns: repeat(2, 1fr); }
+      .use-item { aspect-ratio: 3/4; }
+
+      /* Before/After */
+      .ba-grid { grid-template-columns: 1fr; }
+      .ba-item { aspect-ratio: 4/3; }
+
+      /* Strip */
+      .strip-inner { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .strip-item strong { font-size: 1.3rem; }
+      .strip-item span { font-size: .68rem; }
+
+      /* Gallery */
+      .gallery-row { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item { aspect-ratio: 1/1; }
+
+      /* CTA */
+      .cta-buttons { flex-direction: column; align-items: center; }
+      .cta-buttons .btn { width: 100%; max-width: 300px; justify-content: center; }
+    }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE — SMALL PHONES (max 390px)
+    ═══════════════════════════════════════ */
+    @media (max-width: 390px) {
+      .hero-title { font-size: 1.9rem; }
+      .use-grid { grid-template-columns: repeat(2, 1fr); }
+      .strip-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Touch-friendly tap targets */
+    @media (hover: none) {
+      .item-caption { transform: translateY(0); background: linear-gradient(to top, rgba(8,8,8,.75) 0%, transparent 100%); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-close" id="menuClose">✕</span>
+  <a href="#product" onclick="closeMobileMenu()">Proizvod</a>
+  <a href="#primjena" onclick="closeMobileMenu()">Primjena</a>
+  <a href="#transformacija" onclick="closeMobileMenu()">Transformacija</a>
+  <a href="https://www.instagram.com/alkantara.ba?utm_source=qr" target="_blank" onclick="closeMobileMenu()">Kontakt</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Alkantara.ba</div>
+  <div class="nav-links">
+    <a href="#product">Proizvod</a>
+    <a href="#primjena">Primjena</a>
+    <a href="#transformacija">Transformacija</a>
+    <a href="https://www.instagram.com/alkantara.ba?utm_source=qr" target="_blank">Kontakt</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="openMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO VIDEO -->
+<section class="hero">
+  <video
+    id="hero-video"
+    src="assets/hero-video.mp4"
+    autoplay
+    muted
+    playsinline
+    preload="auto"
+  ></video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Premium samoljepljiva folija</p>
+    <h1 class="hero-title">Luksuz koji se<br /><span>lijepi sam.</span></h1>
+    <p class="hero-sub">Alkantara folija premium kvalitete. Samoljepljiva, jednostavna za ugradnju , bez majstora, bez ljepila.</p>
+    <a href="https://olx.ba/profil/Gtc_19/aktivni" target="_blank" class="btn">Naruči sada</a>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-item"><strong>100%</strong><span>Samoljepljiva podloga</span></div>
+    <div class="strip-item"><strong>DIY</strong><span>Bez majstora</span></div>
+    <div class="strip-item"><strong>Premium</strong><span>Alkantara tekstura</span></div>
+    <div class="strip-item"><strong>∞</strong><span>Površina primjene</span></div>
+  </div>
+</div>
+
+<!-- PRODUCT -->
+<section id="product">
+  <p class="section-label">Proizvod</p>
+  <h2 class="section-title">Nova definicija<br />premium enterijera.</h2>
+  <p class="section-sub">Rola Alkantara folije , mekana, izdržljiva i 100% samoljepljiva. Idealna za sve koji žele luksuzan izgled bez kompliciranog procesa ugradnje.</p>
+  <div class="product-grid">
+    <div class="item">
+      <img src="SVE/product-shots__01_hero_front.png" alt="Rola Alkantara folije" loading="lazy" />
+      <div class="item-caption"><p>Odlijepi. Zalijepi. Gotovo.</p></div>
+    </div>
+    <div class="item">
+      <img src="SVE/product-shots__02_side_angle.png" alt="Bočni ugao role" loading="lazy" />
+      <div class="item-caption"><p>Svaki centimetar napravljen da traje.</p></div>
+    </div>
+    <div class="item">
+      <img src="SVE/product-shots__03_unrolled_section.png" alt="Odmotana sekcija" loading="lazy" />
+      <div class="item-caption"><p>Fleksibilna, oblikuje se oko svake površine.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- TEXTURE -->
+<section>
+  <div class="texture-feature">
+    <div class="texture-img">
+      <img src="SVE/texture-details__01_macro_texture.png" alt="Alkantara tekstura makro" loading="lazy" />
+    </div>
+    <div class="texture-text">
+      <span class="tag">Tekstura</span>
+      <p class="section-label">Detalj koji pravi razliku</p>
+      <h2 class="section-title">Tekstura koju moraš dodirnuti da bi povjerovao.</h2>
+      <p class="section-sub">Mekoća prave Alkantare, izdržljivost koja izdrži svakodnevnu vožnju.</p>
+      <ul class="feature-list">
+        <li>Mekana suede površina premium osjeta</li>
+        <li>Samoljepljiva podloga , nema ljepila, nema nereda</li>
+        <li>Izdrži toplotu, UV svjetlost i svakodnevno dodirivanje</li>
+        <li>Precizno se reže i oblikuje prema mjeri</li>
+        <li>Jednostavna ugradnja bez iskustva</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- USE CASES -->
+<section id="primjena">
+  <p class="section-label">Primjena</p>
+  <h2 class="section-title">Gdje sve može ići?</h2>
+  <p class="section-sub">Od neba do konzole , Alkantara folija se lijepi na gotovo svaku unutrašnju površinu vozila.</p>
+  <div class="use-grid">
+    <div class="use-item">
+      <img src="SVE/use-cases__01_headliner.png" alt="Alkantara nebo" loading="lazy" />
+      <div class="use-label"><p>Nebo</p></div>
+    </div>
+    <div class="use-item">
+      <img src="SVE/use-cases__02_door_trim.png" alt="Alkantara vrata" loading="lazy" />
+      <div class="use-label"><p>Vrata</p></div>
+    </div>
+    <div class="use-item">
+      <img src="SVE/use-cases__03_dashboard.png" alt="Alkantara tabla" loading="lazy" />
+      <div class="use-label"><p>Tabla</p></div>
+    </div>
+    <div class="use-item">
+      <img src="SVE/use-cases__04_center_console.png" alt="Alkantara konzola" loading="lazy" />
+      <div class="use-label"><p>Konzola</p></div>
+    </div>
+    <div class="use-item">
+      <img src="SVE/use-cases__05_pillar.png" alt="Alkantara stubovi" loading="lazy" />
+      <div class="use-label"><p>Stubovi</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- BEFORE/AFTER -->
+<section id="transformacija">
+  <p class="section-label">Transformacija</p>
+  <h2 class="section-title">Ista vrata.<br />Sasvim drugi osjećaj.</h2>
+  <p class="section-sub">Bez majstora, bez skidanja dijelova , samo folija i malo strpljenja.</p>
+  <div class="ba-grid">
+    <div class="ba-item">
+      <img src="SVE/before-after__01_door_trim.png" alt="Transformacija vrata" loading="lazy" />
+      <span class="ba-badge">Prije / Poslije</span>
+      <div class="ba-label">
+        <strong>Obloga vrata</strong>
+        <p>Plastika postaje luksuz za 30-ak minuta.</p>
+      </div>
+    </div>
+    <div class="ba-item">
+      <img src="SVE/before-after__02_dashboard.png" alt="Transformacija table" loading="lazy" />
+      <span class="ba-badge">Prije / Poslije</span>
+      <div class="ba-label">
+        <strong>Tabla</strong>
+        <p>Najlakši update enterijera bez velikog ulaganja.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section style="padding-top:0; padding-bottom:0;">
+  <div class="gallery-row">
+    <div class="gallery-item">
+      <img src="SVE/instagram-posts__01_hero_post.png" alt="" loading="lazy" />
+    </div>
+    <div class="gallery-item">
+      <img src="SVE/instagram-posts__02_usecase_lifestyle.png" alt="" loading="lazy" />
+    </div>
+    <div class="gallery-item">
+      <img src="SVE/texture-details__02_rolled_edge.png" alt="" loading="lazy" />
+    </div>
+    <div class="gallery-item">
+      <img src="SVE/ad-creatives__01_premium_hero_ad.png" alt="" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="kontakt">
+  <div class="cta-bg">
+    <img src="SVE/ad-creatives__01_premium_hero_ad.png" alt="" />
+  </div>
+  <div class="cta-overlay"></div>
+  <div class="cta-content">
+    <p class="section-label">Naruči odmah</p>
+    <h2 class="section-title">Tvoj enterijer<br />zaslužuje ovo.</h2>
+    <p class="section-sub">Samoljepljiva Alkantara folija , bez majstora, bez čekanja, samo premium rezultat.</p>
+    <div class="cta-buttons">
+      <a href="https://olx.ba/profil/Gtc_19/aktivni" target="_blank" class="btn">Naruči sada</a>
+      <a href="https://www.instagram.com/alkantara.ba?utm_source=qr" target="_blank" class="btn btn-ghost">Kontaktirajte nas</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bg">
+    <img src="assets/footer-bg.png" alt="" aria-hidden="true" />
+  </div>
+  <div class="footer-bg-overlay"></div>
+  <div class="footer-inner">
+
+    <!-- Brand -->
+    <div class="footer-col footer-col-brand">
+<p class="footer-tagline">Premium samoljepljiva Alkantara folija za enterijer vozila. Jednostavna ugradnja, luksuzni rezultat.</p>
+    </div>
+
+    <!-- Info -->
+    <div class="footer-col">
+      <p class="footer-col-label">Kontakt & Info</p>
+      <ul class="footer-info-list">
+        <li><span class="fi-icon">—</span> Sarajevo, Bosna i Hercegovina</li>
+        <li><span class="fi-icon">—</span> 061 / 748-898</li>
+        <li><span class="fi-icon">—</span> Dostava širom Bosne i Hercegovine</li>
+      </ul>
+    </div>
+
+    <!-- Quick links -->
+    <div class="footer-col">
+      <p class="footer-col-label">Brze veze</p>
+      <ul class="footer-links-list">
+        <li><a href="#product">Proizvod</a></li>
+        <li><a href="#primjena">Primjena</a></li>
+        <li><a href="#transformacija">Transformacija</a></li>
+        <li><a href="https://www.instagram.com/alkantara.ba?utm_source=qr" target="_blank">Kontakt</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Alkantara.ba — Sva prava zadržana</p>
+    <p>Sarajevo, Bosna i Hercegovina</p>
+  </div>
+</footer>
+
+<script>
+  /* ── HERO VIDEO: forward → reverse → forward (bounce loop) ── */
+  const video = document.getElementById('hero-video');
+  let reversing = false;
+  let rafId    = null;
+
+  function stepReverse() {
+    if (video.currentTime <= 0.04) {
+      reversing = false;
+      video.currentTime = 0;
+      video.play();
+      return;
+    }
+    video.currentTime = Math.max(0, video.currentTime - 0.05);
+    rafId = requestAnimationFrame(stepReverse);
+  }
+
+  video.addEventListener('ended', () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    reversing = true;
+    stepReverse();
+  });
+
+  video.addEventListener('error', () => {
+    /* Fallback: hide video, show hero bg image */
+    video.style.display = 'none';
+    document.querySelector('.hero').style.backgroundImage =
+      "url('SVE/branding-direction__01_brand_direction_hero.png')";
+    document.querySelector('.hero').style.backgroundSize = 'cover';
+    document.querySelector('.hero').style.backgroundPosition = 'center';
+  });
+
+  /* ── MOBILE MENU ── */
+  function openMobileMenu() {
+    document.getElementById('mobileMenu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('menuClose').addEventListener('click', closeMobileMenu);
+</script>
+</body>
+</html>
